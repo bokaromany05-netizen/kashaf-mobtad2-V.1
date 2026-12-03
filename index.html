@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدليل الإلكتروني | كشاف مبتدئ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- شاشة الدخول: خانة للقائد وخانة للشخص العادي -->
+  <div id="auth-screen" class="screen active">
+    <div class="auth-card">
+      <div class="badge-icon">⚜️</div>
+      <h1>دليل كشاف مبتدئ</h1>
+      <p>اختر خانة الدخول واكتب الباسورد الخاص بك</p>
+
+      <div class="role-selector">
+        <label class="role-option">
+          <input type="radio" name="loginType" value="scout" checked>
+          <span>🏕️ شخص عادي (كشاف)</span>
+        </label>
+        <label class="role-option">
+          <input type="radio" name="loginType" value="leader">
+          <span>🎖️ قائد كشفي</span>
+        </label>
+      </div>
+
+      <form id="pin-login-form">
+        <input type="text" id="member-name-input" placeholder="اكتب اسمك (مثال: كاراس روماني)" required />
+
+        <!-- خانة باسورد الشخص العادي -->
+        <div id="scout-pass-box">
+          <input type="password" id="scout-pass-input" placeholder="باسورد الأشخاص العاديين" required />
+        </div>
+
+        <!-- خانة باسورد القائد -->
+        <div id="leader-pass-box" class="hidden">
+          <input type="password" id="leader-pass-input" placeholder="باسورد القادة" />
+        </div>
+
+        <button type="submit" class="btn-primary">دخول إلى الدليل 🚀</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- شاشة التطبيق الرئيسية -->
+  <div id="app-screen" class="screen hidden">
+    <header class="navbar">
+      <div class="nav-brand">
+        <span class="logo">⚜️</span>
+        <div>
+          <h2>كشاف مبتدئ</h2>
+          <span class="subtitle">الدليل الإلكتروني التفاعلي</span>
+        </div>
+      </div>
+
+      <div class="user-info-card">
+        <div class="user-details">
+          <span id="user-name">جاري التحميل...</span>
+          <div class="badges-row">
+            <span id="user-role-badge" class="badge">كشاف</span>
+            <span id="user-code-badge" class="code-badge" title="الكود التعريفي الخاص بك">#---</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn-logout" title="تسجيل الخروج">خروج</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- لوحة تحكم القائد -->
+      <section id="leader-panel" class="card leader-box hidden">
+        <h3>✍️ إضافة درس أو محتوى جديد للدليل</h3>
+        <form id="add-lesson-form">
+          <div class="form-row">
+            <input type="text" id="lesson-title" placeholder="عنوان الدرس" required />
+            <select id="lesson-category" required>
+              <option value="روحي">🙏 روحي</option>
+              <option value="ثقافي">📚 ثقافي</option>
+              <option value="كشفي">⚜️ كشفي</option>
+              <option value="اجتماعي">🤝 اجتماعي</option>
+              <option value="فني ومهارات">🎨 فني ومهارات</option>
+            </select>
+          </div>
+          <textarea id="lesson-content" rows="4" placeholder="اكتب شرح الدرس والنقاط اللي الكشافين هيذاكروها..." required></textarea>
+          <button type="submit" class="btn-primary">نشر في الدليل فوراً 🚀</button>
+        </form>
+      </section>
+
+      <!-- شريط البحث والفلترة -->
+      <section class="filter-bar">
+        <input type="text" id="search-input" placeholder="🔍 ابحث في الدليل..." />
+        <select id="filter-category">
+          <option value="all">كل المجالات</option>
+          <option value="روحي">🙏 روحي</option>
+          <option value="ثقافي">📚 ثقافي</option>
+          <option value="كشفي">⚜️ كشفي</option>
+          <option value="اجتماعي">🤝 اجتماعي</option>
+          <option value="فني ومهارات">🎨 فني ومهارات</option>
+        </select>
+      </section>
+
+      <!-- قائمة الدروس -->
+      <section id="lessons-grid" class="lessons-grid"></section>
+    </main>
+
+    <footer class="footer">
+      <p>جميع الحقوق محفوظة © 2026 | تصميم وتطوير <strong>Boka Studio</strong> ⚜️</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
